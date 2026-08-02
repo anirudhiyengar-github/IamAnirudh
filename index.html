@@ -82,6 +82,25 @@
       linear-gradient(200deg, var(--mus-bg), var(--mus-bg2));
     color: var(--mus-text);
   }
+  .hub-bg-photos{ position:absolute; inset:0; z-index:0; }
+  .hub-bg-photos img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; filter: blur(1.5px) saturate(0.85);
+    animation: hubFade 18s infinite;
+  }
+  .hub-bg-photos img:nth-child(1){ animation-delay:0s; }
+  .hub-bg-photos img:nth-child(2){ animation-delay:6s; }
+  .hub-bg-photos img:nth-child(3){ animation-delay:12s; }
+  @keyframes hubFade{
+    0%{ opacity:0; }
+    6%{ opacity:0.22; }
+    30%{ opacity:0.22; }
+    36%{ opacity:0; }
+    100%{ opacity:0; }
+  }
+  .half-pro .hub-bg-photos::after{ content:""; position:absolute; inset:0; background:linear-gradient(160deg, rgba(10,17,31,0.88), rgba(16,28,51,0.94)); }
+  .half-music .hub-bg-photos::after{ content:""; position:absolute; inset:0; background:linear-gradient(200deg, rgba(21,10,31,0.86), rgba(31,14,48,0.93)); }
+
   .hub-dial{
     position:absolute; top:8%; left:50%; transform:translateX(-50%);
     width:340px; height:340px; opacity:0.14; pointer-events:none;
@@ -299,6 +318,11 @@
 <!-- ============ HUB ============ -->
 <div id="hub" class="view active">
   <div class="half half-pro" data-go="pro">
+    <div class="hub-bg-photos">
+      <img src="assets/ieee-portrait.jpg" alt="">
+      <img src="assets/archive-3.jpg" alt="">
+      <img src="assets/portrait-suit.jpg" alt="">
+    </div>
     <svg class="hub-dial" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="94" stroke="#c9a15a" stroke-width="1"/><circle cx="100" cy="100" r="74" stroke="#4c9bb0" stroke-width="1" stroke-dasharray="3 6"/><line x1="100" y1="10" x2="100" y2="28" stroke="#c9a15a" stroke-width="2"/><line x1="100" y1="172" x2="100" y2="190" stroke="#c9a15a" stroke-width="2"/><line x1="10" y1="100" x2="28" y2="100" stroke="#c9a15a" stroke-width="2"/><line x1="172" y1="100" x2="190" y2="100" stroke="#c9a15a" stroke-width="2"/><line x1="100" y1="100" x2="140" y2="70" stroke="#eef1f6" stroke-width="2"/></svg>
     <div class="hub-eyebrow">Finance · Data Science · Aviation</div>
     <div class="hub-title">The Analyst</div>
@@ -306,6 +330,11 @@
     <div class="hub-enter">Enter →</div>
   </div>
   <div class="half half-music" data-go="music">
+    <div class="hub-bg-photos">
+      <img src="assets/music-hero-new.jpg" alt="">
+      <img src="assets/archive-6.jpg" alt="">
+      <img src="assets/music-stage.jpg" alt="">
+    </div>
     <svg class="hub-wave" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none"><path d="M0 60 Q 20 10, 40 60 T 80 60 T 120 60 T 160 60 T 200 60 T 240 60 T 280 60 T 320 60 T 360 60 T 400 60" stroke="#ff3d7f" stroke-width="2"/><path d="M0 60 Q 20 90, 40 60 T 80 60 T 120 60 T 160 60 T 200 60 T 240 60 T 280 60 T 320 60 T 360 60 T 400 60" stroke="#ffb84d" stroke-width="1.4" opacity="0.7"/></svg>
     <div class="hub-eyebrow">Original Music · Live Sets</div>
     <div class="hub-title">The Musician</div>
@@ -486,11 +515,14 @@
       <h2 class="pro-h2">Key Achievements</h2>
       <div class="pro-divider"></div>
     </div>
-    <div class="ach-grid">
-      <div class="ach-card"><div class="ach-num">600+</div><div class="ach-label">Financial plans closed for 35+ advisors in Florida's largest Ameriprise wealth management group, recognized by Forbes.</div></div>
-      <div class="ach-card"><div class="ach-num">IEEE</div><div class="ach-label">Co-authored paper selected for the IEEE national conference on AI-driven aviation safety retrieval.</div></div>
-      <div class="ach-card"><div class="ach-num">15 → 400+</div><div class="ach-label">Grew the International Student Association from 15 to 400+ members as President, scaling its budget from $500 to $7,500 in one year.</div></div>
-      <div class="ach-card"><div class="ach-num">SIE</div><div class="ach-label">Securities Industry Essentials certification (FINRA), plus ISTAT certification in aviation asset finance.</div></div>
+    <div class="pro-about-grid">
+      <img class="pro-about-photo" src="assets/ieee-portrait.jpg" alt="Anirudh Iyengar at the IEEE conference">
+      <div class="ach-grid">
+        <div class="ach-card"><div class="ach-num">600+</div><div class="ach-label">Financial plans closed for 35+ advisors in Florida's largest Ameriprise wealth management group, recognized by Forbes.</div></div>
+        <div class="ach-card"><div class="ach-num">IEEE</div><div class="ach-label">Co-authored paper selected for the IEEE national conference on AI-driven aviation safety retrieval.</div></div>
+        <div class="ach-card"><div class="ach-num">15 → 400+</div><div class="ach-label">Grew the International Student Association from 15 to 400+ members as President, scaling its budget from $500 to $7,500 in one year.</div></div>
+        <div class="ach-card"><div class="ach-num">SIE</div><div class="ach-label">Securities Industry Essentials certification (FINRA), plus ISTAT certification in aviation asset finance.</div></div>
+      </div>
     </div>
   </section>
 
@@ -509,6 +541,28 @@
         <img src="assets/beyond-cricket.jpg" alt="Cricket">
         <div class="beyond-cap">Trained under former India captain Anil Kumble in the Spin Stars program</div>
       </div>
+      <div>
+        <img src="assets/archive-1.jpg" alt="Anirudh Iyengar">
+        <div class="beyond-cap">Model UN, Marathon runs, and everything in between</div>
+      </div>
+      <div>
+        <img src="assets/archive-5.jpg" alt="Anirudh Iyengar">
+        <div class="beyond-cap">A life mostly spent chasing new rooms to walk into</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pro-section">
+    <div class="pro-section-head">
+      <div class="pro-kicker">The Long Version</div>
+      <h2 class="pro-h2">Life in Frames</h2>
+      <div class="pro-divider"></div>
+    </div>
+    <div class="beyond-grid frames-grid">
+      <img src="assets/archive-2.jpg" alt="Anirudh Iyengar">
+      <img src="assets/archive-4.jpg" alt="Anirudh Iyengar">
+      <img src="assets/archive-8.jpg" alt="Anirudh Iyengar">
+      <img src="assets/archive-12.jpg" alt="Anirudh Iyengar">
     </div>
   </section>
 
@@ -540,7 +594,7 @@
 <!-- ============ MUSIC WORLD ============ -->
 <div id="music" class="view">
   <section class="mus-hero">
-    <div class="mus-hero-photo"></div>
+    <div class="mus-hero-photo" style="background-image:url('assets/music-hero-new.jpg'); background-position:center 20%;"></div>
     <div class="mus-hero-scrim"></div>
     <div class="mus-hero-content">
       <div class="mus-eyebrow">Original Songs · Live Sets · Radio</div>
@@ -582,6 +636,10 @@
       <img src="assets/music-extra1.jpg" alt="On stage">
       <img src="assets/music-extra3.jpg" alt="Guitar session">
       <img class="mg-tall" src="assets/music-extra4.jpg" alt="Studio time">
+      <img src="assets/archive-7.jpg" alt="Anirudh Iyengar">
+      <img src="assets/archive-9.jpg" alt="Anirudh Iyengar">
+      <img class="mg-tall" src="assets/archive-10.jpg" alt="Anirudh Iyengar">
+      <img src="assets/archive-11.jpg" alt="Anirudh Iyengar">
     </div>
   </section>
 
